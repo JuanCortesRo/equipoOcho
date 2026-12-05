@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.databinding.ItemAppointmentBinding
 
 /**
@@ -18,8 +18,8 @@ import com.equipoocho.dogapp.databinding.ItemAppointmentBinding
  *  (el adapter no navega ni conoce otras pantallas).
  */
 class AppointmentAdapter(
-    private val onItemClick: (AppointmentEntity) -> Unit
-) : ListAdapter<AppointmentEntity, AppointmentAdapter.ViewHolder>(DiffCallback) {
+    private val onItemClick: (Appointment) -> Unit
+) : ListAdapter<Appointment, AppointmentAdapter.ViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val holder = ViewHolder(ItemAppointmentBinding.inflate(LayoutInflater.from(parent.context), parent, false))
@@ -35,7 +35,7 @@ class AppointmentAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
 
     class ViewHolder(private val binding: ItemAppointmentBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(appointment: AppointmentEntity) {
+        fun bind(appointment: Appointment) {
             binding.appointment = appointment
             // Aplica el binding de inmediato: sin esto, al hacer scroll rápido un ítem reciclado podría
             // mostrar por un instante los datos del anterior.
@@ -43,13 +43,13 @@ class AppointmentAdapter(
         }
     }
 
-    private object DiffCallback : DiffUtil.ItemCallback<AppointmentEntity>() {
+    private object DiffCallback : DiffUtil.ItemCallback<Appointment>() {
         // Mismo ítem: misma cita (el id es único y lo asigna Room).
-        override fun areItemsTheSame(oldItem: AppointmentEntity, newItem: AppointmentEntity) =
+        override fun areItemsTheSame(oldItem: Appointment, newItem: Appointment) =
             oldItem.id == newItem.id
 
-        // Mismo contenido: AppointmentEntity es data class, así que == compara todos los campos.
-        override fun areContentsTheSame(oldItem: AppointmentEntity, newItem: AppointmentEntity) =
+        // Mismo contenido: Appointment es data class, así que == compara todos los campos.
+        override fun areContentsTheSame(oldItem: Appointment, newItem: Appointment) =
             oldItem == newItem
     }
 }

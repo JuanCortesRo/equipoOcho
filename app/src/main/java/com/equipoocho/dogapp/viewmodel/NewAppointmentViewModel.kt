@@ -5,7 +5,7 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
 import kotlinx.coroutines.launch
@@ -67,7 +67,7 @@ class NewAppointmentViewModel(
         viewModelScope.launch {
             val resolvedImageUrl = breedRepository.getRandomImageUrl(cleanBreed)
 
-            val entity = AppointmentEntity(
+            val entity = Appointment(
                 petName = cleanPetName,
                 breed = cleanBreed,
                 ownerName = cleanOwnerName,

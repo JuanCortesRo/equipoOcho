@@ -1,7 +1,7 @@
 package com.equipoocho.dogapp.repository
 
 import com.equipoocho.dogapp.data.AppointmentDao
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -17,20 +17,20 @@ class AppointmentRepository(private val dao: AppointmentDao) {
      * cambia, así quien lo observa recibe la lista actualizada al crear, editar o eliminar.
      * En el ViewModel: repository.getAppointments().asLiveData()
      */
-    fun getAppointments(): Flow<List<AppointmentEntity>> = dao.getAll()
+    fun getAppointments(): Flow<List<Appointment>> = dao.getAll()
 
     /** Una cita por su id (turno), o null si no existe. */
-    suspend fun getAppointment(id: Int): AppointmentEntity? = dao.getById(id)
+    suspend fun getAppointment(id: Int): Appointment? = dao.getById(id)
 
     /**
      * Guarda una cita nueva. Deja id = 0 para que Room lo autogenere.
      * @return el id generado, que es el turno de la cita.
      */
-    suspend fun saveAppointment(appointment: AppointmentEntity): Long = dao.insert(appointment)
+    suspend fun saveAppointment(appointment: Appointment): Long = dao.insert(appointment)
 
     /** Actualiza una cita existente; debe traer su id original. */
-    suspend fun updateAppointment(appointment: AppointmentEntity) = dao.update(appointment)
+    suspend fun updateAppointment(appointment: Appointment) = dao.update(appointment)
 
     /** Elimina una cita; Room la identifica por su id. */
-    suspend fun deleteAppointment(appointment: AppointmentEntity) = dao.delete(appointment)
+    suspend fun deleteAppointment(appointment: Appointment) = dao.delete(appointment)
 }

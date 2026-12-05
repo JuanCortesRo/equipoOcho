@@ -3,7 +3,7 @@ package com.equipoocho.dogapp.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 
 /**
@@ -15,5 +15,5 @@ import com.equipoocho.dogapp.repository.AppointmentRepository
  */
 class HomeViewModel(repository: AppointmentRepository) : ViewModel() {
 
-    val appointments: LiveData<List<AppointmentEntity>> = repository.getAppointments().asLiveData()
+    val appointments: LiveData<List<Appointment>> = repository.getAppointments().asLiveData()
 }

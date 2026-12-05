@@ -11,7 +11,7 @@ import androidx.room.PrimaryKey
  * [imageUrl] es la URL que se obtiene de dog.ceo para la raza al crear o editar la cita.
  */
 @Entity(tableName = "appointments")
-data class AppointmentEntity(
+data class Appointment(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val petName: String,   // máximo 15 caracteres
     val breed: String,

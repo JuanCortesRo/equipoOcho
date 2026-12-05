@@ -1,6 +1,6 @@
 package com.equipoocho.dogapp.data
 
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -13,17 +13,17 @@ import kotlinx.coroutines.flow.Flow
 interface AppointmentDao {
 
     @Query("SELECT * FROM appointments ORDER BY id ASC")
-    fun getAll(): Flow<List<AppointmentEntity>>
+    fun getAll(): Flow<List<Appointment>>
 
     @Query("SELECT * FROM appointments WHERE id = :id")
-    suspend fun getById(id: Int): AppointmentEntity?
+    suspend fun getById(id: Int): Appointment?
 
     @Insert
-    suspend fun insert(appointment: AppointmentEntity): Long
+    suspend fun insert(appointment: Appointment): Long
 
     @Update
-    suspend fun update(appointment: AppointmentEntity)
+    suspend fun update(appointment: Appointment)
 
     @Delete
-    suspend fun delete(appointment: AppointmentEntity)
+    suspend fun delete(appointment: Appointment)
 }

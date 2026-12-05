@@ -1,6 +1,6 @@
 package com.equipoocho.dogapp.data
 
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase
  * Singleton: abrir una base de datos Room es costoso, así que toda la app comparte una sola instancia.
  * Se obtiene con [getInstance].
  */
-@Database(entities = [AppointmentEntity::class], version = 1, exportSchema = false)
+@Database(entities = [Appointment::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun appointmentDao(): AppointmentDao
@@ -41,7 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
                 AppDatabase::class.java,
                 DATABASE_NAME
             )
-                // No hay migraciones definidas. Si alguien cambia AppointmentEntity, se sube la
+                // No hay migraciones definidas. Si alguien cambia Appointment, se sube la
                 // versión y Room recrea la BD (se pierden los datos de prueba) en vez de cerrar la app.
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()

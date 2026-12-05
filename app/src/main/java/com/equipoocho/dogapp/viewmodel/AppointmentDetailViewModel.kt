@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import kotlinx.coroutines.launch
 
@@ -14,7 +14,7 @@ class AppointmentDetailViewModel(
     appointmentId: Int
 ) : ViewModel() {
 
-    val appointment: LiveData<AppointmentEntity?> = liveData {
+    val appointment: LiveData<Appointment?> = liveData {
         emit(appointmentRepository.getAppointment(appointmentId))
     }
 

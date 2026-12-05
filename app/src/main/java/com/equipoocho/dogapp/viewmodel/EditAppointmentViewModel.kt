@@ -5,7 +5,7 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.equipoocho.dogapp.model.AppointmentEntity
+import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
 import kotlinx.coroutines.launch
@@ -36,7 +36,7 @@ class EditAppointmentViewModel(
     private val _navigateToHomeEvent = MutableLiveData(false)
     val navigateToHomeEvent: LiveData<Boolean> = _navigateToHomeEvent
 
-    private var originalAppointment: AppointmentEntity? = null
+    private var originalAppointment: Appointment? = null
 
     init {
         viewModelScope.launch {
