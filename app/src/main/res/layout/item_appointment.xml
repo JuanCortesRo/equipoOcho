@@ -12,7 +12,7 @@
     <data>
         <variable
             name="appointment"
-            type="com.equipoocho.dogapp.data.local.AppointmentEntity" />
+            type="com.equipoocho.dogapp.model.AppointmentEntity" />
     </data>
 
     <com.google.android.material.card.MaterialCardView

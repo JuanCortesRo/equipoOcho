@@ -5,7 +5,7 @@
     <data>
         <variable
             name="viewModel"
-            type="com.equipoocho.dogapp.ui.edit.EditAppointmentViewModel" />
+            type="com.equipoocho.dogapp.viewmodel.EditAppointmentViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -130,7 +130,7 @@
                 android:text="@={viewModel.phone}" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.equipoocho.dogapp.ui.common.PrimaryButton
+        <com.equipoocho.dogapp.utils.PrimaryButton
             android:id="@+id/btnEditAppointment"
             style="@style/Widget.DogApp.Button.Primary"
             android:layout_width="wrap_content"

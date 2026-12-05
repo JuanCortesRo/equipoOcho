@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="viewModel" type="com.equipoocho.dogapp.ui.detail.AppointmentDetailViewModel" />
+        <variable name="viewModel" type="com.equipoocho.dogapp.viewmodel.AppointmentDetailViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -31,8 +31,8 @@
     <!--
       Botón principal: rosado con bordes redondeados e ícono a la izquierda (app:icon).
       Deshabilitado se ve atenuado. Para que el texto pase a bold al habilitarse, se usa con
-      ui.common.PrimaryButton:
-        <com.equipoocho.dogapp.ui.common.PrimaryButton
+      utils.PrimaryButton:
+        <com.equipoocho.dogapp.utils.PrimaryButton
             style="@style/Widget.DogApp.Button.Primary"
             android:text="@string/save_appointment"
             app:icon="@drawable/ic_save" ... />

@@ -1,10 +1,10 @@
 package com.equipoocho.dogapp
 
 import android.app.Application
-import com.equipoocho.dogapp.data.local.AppDatabase
-import com.equipoocho.dogapp.data.remote.RetrofitClient
-import com.equipoocho.dogapp.data.repository.AppointmentRepository
-import com.equipoocho.dogapp.data.repository.BreedRepository
+import com.equipoocho.dogapp.data.AppDatabase
+import com.equipoocho.dogapp.webservice.RetrofitClient
+import com.equipoocho.dogapp.repository.AppointmentRepository
+import com.equipoocho.dogapp.repository.BreedRepository
 
 /**
  * Application: contenedor de dependencias manual (sin Hilt).
