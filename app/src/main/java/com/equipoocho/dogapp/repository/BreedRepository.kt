@@ -3,11 +3,11 @@ package com.equipoocho.dogapp.repository
 import android.util.Log
 import com.equipoocho.dogapp.webservice.ApiService
 import com.google.gson.JsonParseException
-import retrofit2.HttpException
 import java.io.IOException
+import retrofit2.HttpException
 
 /**
- * CONTRATO COMPARTIDO: acceso a la API dog.ceo (razas e imágenes).
+ * Acceso a la API dog.ceo (razas e imágenes).
  *
  * Errores: ningún metodo lanza excepciones por fallos de red, HTTP o JSON. Devuelven una lista vacía
  * o null y registran el error en Logcat (tag "BreedRepository"), así quien llama decide qué mostrar.

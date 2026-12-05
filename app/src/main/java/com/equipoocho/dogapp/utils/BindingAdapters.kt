@@ -7,7 +7,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.equipoocho.dogapp.R
 
 /**
- * RECURSO COMPARTIDO: carga una imagen desde una URL con Glide.
+ * Carga una imagen desde una URL con Glide.
  *
  * Uso en XML con DataBinding:
  *   app:imageUrl="@{appointment.imageUrl}"

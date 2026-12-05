@@ -9,8 +9,8 @@ import com.equipoocho.dogapp.R
 /**
  * Encapsula BiometricPrompt (androidx.biometric).
  *
- * KAN-26 (HU 1.0 C5): PromptInfo con título, subtítulo y botón negativo "Cancelar".
- * KAN-27 (HU 1.0 C6): si la huella es válida se ejecuta [onSuccess]; el Fragment decide a dónde ir.
+ * PromptInfo con título, subtítulo y botón negativo "Cancelar". Si la huella es válida se ejecuta
+ * [onSuccess]; quien lo crea decide a dónde ir.
  *
  * Por qué recibe un Fragment y no un Context:
  *  - BiometricPrompt(fragment, ...) engancha su ciclo de vida al del Fragment, así que el diálogo

@@ -1,20 +1,32 @@
 package com.equipoocho.dogapp.viewmodel
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.equipoocho.dogapp.DogApp
 import com.equipoocho.dogapp.model.Appointment
-import com.equipoocho.dogapp.repository.AppointmentRepository
-import com.equipoocho.dogapp.repository.BreedRepository
+import com.equipoocho.dogapp.view.fragment.EditAppointmentFragmentArgs
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel de Editar Cita.
+ *
+ * El appointmentId llega como argumento de navegación (Safe Args) y se lee del SavedStateHandle. Los
+ * campos usan two-way binding (@={}) y se precargan con la cita; al guardar solo se pide una imagen
+ * nueva si cambió la raza.
+ */
 class EditAppointmentViewModel(
-    private val appointmentRepository: AppointmentRepository,
-    private val breedRepository: BreedRepository,
-    appointmentId: Int
-) : ViewModel() {
+    application: Application,
+    savedStateHandle: SavedStateHandle
+) : AndroidViewModel(application) {
+
+    private val appointmentRepository = getApplication<DogApp>().appointmentRepository
+    private val breedRepository = getApplication<DogApp>().breedRepository
+    private val appointmentId = EditAppointmentFragmentArgs.fromSavedStateHandle(savedStateHandle).appointmentId
 
     val petName = MutableLiveData("")
     val breed = MutableLiveData("")

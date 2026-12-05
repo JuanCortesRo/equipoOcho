@@ -1,26 +1,23 @@
 package com.equipoocho.dogapp.webservice
 
+import com.equipoocho.dogapp.utils.Constants.BASE_URL
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 /**
- * Cliente HTTP de la API pública https://dog.ceo/api/.
+ * Construye el cliente Retrofit de la API dog.ceo.
  *
- * Es un `object` (una sola instancia) y construye Retrofit con `by lazy`: crear Retrofit y su
- * OkHttpClient interno es costoso, así que se hace una vez, la primera vez que se pide [dogApiService].
- * GsonConverterFactory convierte el JSON de las respuestas en los DTO del paquete `dto`.
+ * Crear Retrofit (y su OkHttpClient interno) es costoso: se construye una sola vez, la primera vez que
+ * se pide, y luego se reutiliza. GsonConverterFactory convierte el JSON en las clases de `model`.
  */
 object RetrofitClient {
 
-    /** Debe terminar en "/": Retrofit resuelve las rutas de [ApiService] relativas a esta URL. */
-    const val BASE_URL = "https://dog.ceo/api/"
-
-    private val retrofit: Retrofit by lazy {
+    private val retrofitInstance: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
 
-    val dogApiService: ApiService by lazy { retrofit.create(ApiService::class.java) }
+    fun getRetrofit(): Retrofit = retrofitInstance
 }

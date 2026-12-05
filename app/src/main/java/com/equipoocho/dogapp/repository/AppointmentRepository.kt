@@ -5,7 +5,7 @@ import com.equipoocho.dogapp.model.Appointment
 import kotlinx.coroutines.flow.Flow
 
 /**
- * CONTRATO COMPARTIDO: única puerta de entrada de los ViewModels a las citas guardadas en Room.
+ * Única puerta de entrada de los ViewModels a las citas guardadas en Room.
  *
  * Hilos: no hace falta withContext(Dispatchers.IO). Room ejecuta las funciones suspend y los Flow
  * del DAO en sus propios hilos de fondo, así que se pueden llamar desde viewModelScope sin bloquear la UI.

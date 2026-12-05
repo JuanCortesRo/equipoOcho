@@ -1,13 +1,13 @@
 package com.equipoocho.dogapp.viewmodel
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.equipoocho.dogapp.DogApp
 import com.equipoocho.dogapp.model.Appointment
-import com.equipoocho.dogapp.repository.AppointmentRepository
-import com.equipoocho.dogapp.repository.BreedRepository
 import kotlinx.coroutines.launch
 
 /**
@@ -17,10 +17,10 @@ import kotlinx.coroutines.launch
  * texto tienen contenido. Al guardar, pide a dog.ceo una imagen de la raza (puede ser null si la raza
  * no existe o no hay red; la cita se guarda igual) y navega al Home cuando Room terminó de guardar.
  */
-class NewAppointmentViewModel(
-    private val appointmentRepository: AppointmentRepository,
-    private val breedRepository: BreedRepository
-) : ViewModel() {
+class NewAppointmentViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val appointmentRepository = getApplication<DogApp>().appointmentRepository
+    private val breedRepository = getApplication<DogApp>().breedRepository
 
     val petName = MutableLiveData("")
     val breed = MutableLiveData("")

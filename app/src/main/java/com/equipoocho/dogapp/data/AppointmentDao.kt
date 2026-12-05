@@ -1,14 +1,14 @@
 package com.equipoocho.dogapp.data
 
-import com.equipoocho.dogapp.model.Appointment
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import com.equipoocho.dogapp.model.Appointment
 import kotlinx.coroutines.flow.Flow
 
-/** CONTRATO COMPARTIDO (HT-02): acceso a la tabla de citas. */
+/** Acceso a la tabla de citas. */
 @Dao
 interface AppointmentDao {
 

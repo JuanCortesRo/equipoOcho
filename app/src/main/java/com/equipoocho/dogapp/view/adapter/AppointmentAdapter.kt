@@ -5,8 +5,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.databinding.ItemAppointmentBinding
+import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.view.viewholder.AppointmentViewHolder
 
 /**
  * Adapter de la lista de citas: cada ítem se dibuja con item_appointment.xml (DataBinding).
@@ -19,10 +20,12 @@ import com.equipoocho.dogapp.databinding.ItemAppointmentBinding
  */
 class AppointmentAdapter(
     private val onItemClick: (Appointment) -> Unit
-) : ListAdapter<Appointment, AppointmentAdapter.ViewHolder>(DiffCallback) {
+) : ListAdapter<Appointment, AppointmentViewHolder>(DiffCallback) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val holder = ViewHolder(ItemAppointmentBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AppointmentViewHolder {
+        val holder = AppointmentViewHolder(
+            ItemAppointmentBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        )
         // El listener se asigna una sola vez por ViewHolder (no en cada bind) y busca la cita por la
         // posición actual, así sigue siendo correcto aunque la lista cambie o el ítem se recicle.
         holder.itemView.setOnClickListener {
@@ -32,16 +35,8 @@ class AppointmentAdapter(
         return holder
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) = holder.bind(getItem(position))
-
-    class ViewHolder(private val binding: ItemAppointmentBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(appointment: Appointment) {
-            binding.appointment = appointment
-            // Aplica el binding de inmediato: sin esto, al hacer scroll rápido un ítem reciclado podría
-            // mostrar por un instante los datos del anterior.
-            binding.executePendingBindings()
-        }
-    }
+    override fun onBindViewHolder(holder: AppointmentViewHolder, position: Int) =
+        holder.setItemAppointment(getItem(position))
 
     private object DiffCallback : DiffUtil.ItemCallback<Appointment>() {
         // Mismo ítem: misma cita (el id es único y lo asigna Room).

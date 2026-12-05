@@ -27,7 +27,7 @@ App Android que permite entrar con huella digital, ver las citas, crearlas, cons
 | Requisito (HU / rúbrica) | Tecnología |
 |---|---|
 | Lenguaje y UI | Kotlin + XML (Material Components) con **DataBinding** |
-| Arquitectura | **MVVM + Repository**; dependencias manuales en `DogApp` (sin Hilt) |
+| Arquitectura | **MVVM + Repository** (paquetes `model`, `data`, `webservice`, `repository`, `viewmodel`, `view`, `utils`) |
 | Pantallas | **Single-Activity + Fragments + Navigation Component** (Safe Args) |
 | Base de datos local | **SQLite con Room** |
 | API REST | **Retrofit** + Gson → `dog.ceo` |
@@ -41,42 +41,42 @@ App Android que permite entrar con huella digital, ver las citas, crearlas, cons
 </p>
 
 **Reglas**
-- El Fragment solo habla con su ViewModel.
-- El ViewModel solo habla con los repositorios.
+- El Fragment (`view/fragment`) solo habla con su ViewModel.
+- El ViewModel (`viewmodel/`) solo habla con los repositorios.
 - Ningún Fragment usa directamente el DAO ni Retrofit.
 
 ```
 app/src/main/java/com/equipoocho/dogapp/
-├─ DogApp.kt                  # Application: contenedor de dependencias
-├─ MainActivity.kt            # aloja el NavHostFragment
-├─ data/
-│  ├─ local/                  # Room: AppointmentEntity, AppointmentDao, AppDatabase
-│  ├─ remote/                 # Retrofit: DogApiService, RetrofitClient, dto/
-│  └─ repository/             # AppointmentRepository, BreedRepository
-└─ ui/
-   ├─ common/                 # ViewModelFactory, BindingAdapters (imageUrl con Glide)
-   ├─ login/                  # HU 1.0
-   ├─ home/                   # HU 2.0
-   ├─ newappointment/         # HU 3.0
-   ├─ detail/                 # HU 4.0
-   └─ edit/                   # HU 5.0
+├─ DogApp.kt          # Application: crea la base de datos y los repositorios una sola vez
+├─ data/              # Room: AppDatabase, AppointmentDao
+├─ model/             # Appointment (entidad Room), BreedListModelResponse, BreedImageModelResponse
+├─ repository/        # AppointmentRepository (Room), BreedRepository (API dog.ceo)
+├─ utils/             # Constants, BindingAdapters, WindowInsetsAdapters, PrimaryButton, BiometricHelper
+├─ view/              # MainActivity (aloja el NavHostFragment)
+│  ├─ adapter/        # AppointmentAdapter
+│  ├─ fragment/       # Login, Home, NewAppointment, AppointmentDetail, EditAppointment
+│  └─ viewholder/     # AppointmentViewHolder
+├─ viewmodel/         # HomeViewModel, NewAppointmentViewModel, AppointmentDetailViewModel, EditAppointmentViewModel
+└─ webservice/        # ApiService, ApiUtils, RetrofitClient
 ```
 
-### Contratos 
+Cada pantalla tiene su propio ViewModel (`AndroidViewModel`), que el Fragment obtiene con `by viewModels()`. Los ViewModel toman los repositorios de `DogApp`; los de Detalle y Editar leen el argumento `appointmentId` desde su `SavedStateHandle`.
 
-- `data/local/AppointmentEntity.kt`: campos de la cita. El `id` autogenerado es el "turno" (#n).
-- `data/local/AppointmentDao.kt`, `data/remote/DogApiService.kt`, `data/repository/*`: firmas de los métodos.
+### Componentes reutilizables
+- `model/Appointment.kt`: campos de la cita. El `id` autogenerado es el "turno" (#n).
+- `utils/Constants.kt`: nombre de la base de datos, URL base y endpoints de dog.ceo.
 - `res/navigation/nav_graph.xml`: destinos, IDs de acciones y argumento `appointmentId`.
-- `res/values/strings.xml`, `colors.xml`, `arrays.xml`: textos literales de las HU, paleta (rosado `#F05861`) y lista de síntomas.
-- `res/layout/layout_curved_toolbar.xml` y `ui/common/BindingAdapters.kt`: componentes reutilizables.
-
-Cada archivo trae comentarios `TODO [KAN HUx.x] Cn` con el criterio de aceptación que le corresponde.
+- `res/values/strings.xml`, `colors.xml`, `arrays.xml`: textos de la app, paleta (rosado `#F05861`) y lista de síntomas.
+- `res/layout/layout_curved_toolbar.xml`: toolbar curva de los formularios y el detalle.
+- `utils/PrimaryButton.kt` + `res/values/styles.xml`: botón principal y estilo de los campos de texto.
+- `utils/BindingAdapters.kt`: `app:imageUrl` (carga con Glide, `app:circleCrop` opcional).
+- `utils/WindowInsetsAdapters.kt`: `app:navigationBarMargin` para que los botones flotantes no queden sobre la barra de navegación.
 
 ### Endpoints de dog.ceo
 | Uso | Endpoint |
 |---|---|
-| Autocompletar la raza (HU 3.0 / 5.0) | `GET breeds/list/all` |
-| Foto de la mascota según su raza (HU 3.0 / 5.0, "Importante") | `GET breed/{raza}/images/random` |
+| Autocompletar la raza (Nueva Cita y Editar) | `GET breeds/list/all` |
+| Foto de la mascota según su raza | `GET breed/{raza}/images/random` |
 
 ### Navegación (Safe Args)
 Todas las pantallas navegan con las clases que genera Safe Args a partir de `nav_graph.xml`. No se usan IDs sueltos:

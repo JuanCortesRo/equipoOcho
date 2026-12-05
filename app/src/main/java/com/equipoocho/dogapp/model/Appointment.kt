@@ -4,11 +4,10 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 /**
- * CONTRATO COMPARTIDO: entidad de una cita en Room. Cambiarla afecta a todo el equipo;
- * avisa antes de modificarla.
+ * Cita de una mascota, guardada en la tabla "appointments" de Room.
  *
- * [id] es el "turno" que se muestra como "#n" en Home (HU 2.0 C3) y en Detalle (HU 4.0 C3).
- * [imageUrl] es la URL que se obtiene de dog.ceo para la raza al crear o editar la cita.
+ * [id] lo autogenera Room y es el turno que se muestra como "#n".
+ * [imageUrl] es la URL de dog.ceo para la raza, obtenida al crear o editar la cita.
  */
 @Entity(tableName = "appointments")
 data class Appointment(

@@ -1,7 +1,5 @@
 package com.equipoocho.dogapp.view.fragment
 
-import com.equipoocho.dogapp.view.adapter.AppointmentAdapter
-import com.equipoocho.dogapp.viewmodel.HomeViewModel
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,9 +7,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.equipoocho.dogapp.DogApp
 import com.equipoocho.dogapp.databinding.FragmentHomeBinding
-import com.equipoocho.dogapp.utils.ViewModelFactory
+import com.equipoocho.dogapp.view.adapter.AppointmentAdapter
+import com.equipoocho.dogapp.viewmodel.HomeViewModel
 
 /**
  * Home: lista de citas.
@@ -25,9 +23,7 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: HomeViewModel by viewModels {
-        ViewModelFactory { HomeViewModel((requireActivity().application as DogApp).appointmentRepository) }
-    }
+    private val homeViewModel: HomeViewModel by viewModels()
 
     private val appointmentAdapter = AppointmentAdapter { appointment ->
         findNavController().navigate(HomeFragmentDirections.actionHomeToDetail(appointment.id))
@@ -36,19 +32,26 @@ class HomeFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         binding.lifecycleOwner = viewLifecycleOwner
-        binding.viewModel = viewModel
+        binding.viewModel = homeViewModel
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.rvAppointments.adapter = appointmentAdapter
-        viewModel.appointments.observe(viewLifecycleOwner) { appointments ->
-            appointmentAdapter.submitList(appointments)
-        }
+        controladores()
+        observadorViewModel()
+    }
 
+    private fun controladores() {
         binding.fabAddAppointment.setOnClickListener {
             findNavController().navigate(HomeFragmentDirections.actionHomeToNewAppointment())
+        }
+    }
+
+    private fun observadorViewModel() {
+        homeViewModel.appointments.observe(viewLifecycleOwner) { appointments ->
+            appointmentAdapter.submitList(appointments)
         }
     }
 

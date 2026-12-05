@@ -1,10 +1,11 @@
 package com.equipoocho.dogapp.data
 
-import com.equipoocho.dogapp.model.Appointment
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.utils.Constants.NAME_BD
 
 /**
  * Base de datos local SQLite con Room.
@@ -18,8 +19,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun appointmentDao(): AppointmentDao
 
     companion object {
-        const val DATABASE_NAME = "dogapp.db"
-
         // @Volatile: cualquier hilo ve de inmediato la instancia que otro hilo acaba de crear.
         @Volatile
         private var INSTANCE: AppDatabase? = null
@@ -39,7 +38,7 @@ abstract class AppDatabase : RoomDatabase() {
                 // retendría y se filtraría memoria.
                 context.applicationContext,
                 AppDatabase::class.java,
-                DATABASE_NAME
+                NAME_BD
             )
                 // No hay migraciones definidas. Si alguien cambia Appointment, se sube la
                 // versión y Room recrea la BD (se pierden los datos de prueba) en vez de cerrar la app.

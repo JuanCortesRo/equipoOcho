@@ -2,9 +2,9 @@ package com.equipoocho.dogapp
 
 import android.app.Application
 import com.equipoocho.dogapp.data.AppDatabase
-import com.equipoocho.dogapp.webservice.RetrofitClient
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
+import com.equipoocho.dogapp.webservice.ApiUtils
 
 /**
  * Application: contenedor de dependencias manual (sin Hilt).
@@ -12,8 +12,7 @@ import com.equipoocho.dogapp.repository.BreedRepository
  * Las dependencias se crean con `by lazy`: se construyen la primera vez que se piden y después se
  * reutiliza la misma instancia durante toda la vida de la app.
  *
- * Uso desde un Fragment:
- *   val repository = (requireActivity().application as DogApp).appointmentRepository
+ * Los ViewModel los obtienen con getApplication<DogApp>().
  */
 class DogApp : Application() {
 
@@ -24,6 +23,6 @@ class DogApp : Application() {
     }
 
     val breedRepository: BreedRepository by lazy {
-        BreedRepository(RetrofitClient.dogApiService)
+        BreedRepository(ApiUtils.getApiService())
     }
 }

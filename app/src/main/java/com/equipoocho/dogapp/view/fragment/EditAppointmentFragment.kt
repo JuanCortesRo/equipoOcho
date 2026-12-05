@@ -1,6 +1,5 @@
 package com.equipoocho.dogapp.view.fragment
 
-import com.equipoocho.dogapp.viewmodel.EditAppointmentViewModel
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,67 +8,57 @@ import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
-import com.equipoocho.dogapp.DogApp
 import com.equipoocho.dogapp.databinding.FragmentEditAppointmentBinding
-import com.equipoocho.dogapp.utils.ViewModelFactory
+import com.equipoocho.dogapp.viewmodel.EditAppointmentViewModel
 
+/** Formulario para editar una cita, precargado con sus datos. */
 class EditAppointmentFragment : Fragment() {
-
-    private val args: EditAppointmentFragmentArgs by navArgs()
-
-    private val viewModel: EditAppointmentViewModel by viewModels {
-        val app = requireActivity().application as DogApp
-        ViewModelFactory {
-            EditAppointmentViewModel(
-                appointmentRepository = app.appointmentRepository,
-                breedRepository = app.breedRepository,
-                appointmentId = args.appointmentId
-            )
-        }
-    }
 
     private var _binding: FragmentEditAppointmentBinding? = null
     private val binding get() = _binding!!
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    private val editAppointmentViewModel: EditAppointmentViewModel by viewModels()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentEditAppointmentBinding.inflate(inflater, container, false)
-        binding.viewModel = viewModel
+        binding.viewModel = editAppointmentViewModel
         binding.lifecycleOwner = viewLifecycleOwner
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        controladores()
+        observadorViewModel()
+    }
 
+    private fun controladores() {
         binding.toolbar.btnBack.setOnClickListener {
             findNavController().navigateUp()
         }
-
         binding.btnEditAppointment.setOnClickListener {
-            viewModel.onEditClicked()
+            editAppointmentViewModel.onEditClicked()
         }
+    }
 
-        viewModel.navigateToHomeEvent.observe(viewLifecycleOwner) { shouldNavigate ->
+    private fun observadorViewModel() {
+        observerNavigateToHome()
+        observerBreeds()
+    }
+
+    private fun observerNavigateToHome() {
+        editAppointmentViewModel.navigateToHomeEvent.observe(viewLifecycleOwner) { shouldNavigate ->
             if (shouldNavigate == true) {
-                findNavController().navigate(
-                    EditAppointmentFragmentDirections.actionEditToHome()
-                )
-                viewModel.consumeNavigateToHomeEvent()
+                findNavController().navigate(EditAppointmentFragmentDirections.actionEditToHome())
+                editAppointmentViewModel.consumeNavigateToHomeEvent()
             }
         }
+    }
 
-        viewModel.breeds.observe(viewLifecycleOwner) { breeds ->
+    private fun observerBreeds() {
+        editAppointmentViewModel.breeds.observe(viewLifecycleOwner) { breeds ->
             binding.actvBreed.setAdapter(
-                ArrayAdapter(
-                    requireContext(),
-                    android.R.layout.simple_dropdown_item_1line,
-                    breeds
-                )
+                ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, breeds)
             )
         }
     }

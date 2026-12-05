@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- HU 1.0 – Ventana Login. Sin toolbar y fondo gris oscuro (C1). -->
+<!-- Login: sin toolbar y con fondo gris oscuro. -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
@@ -38,7 +38,7 @@
             android:orientation="vertical"
             app:layout_constraintGuide_percent="0.79" />
 
-        <!-- KAN-23 (C2): cabeza del perro arriba a la derecha.
+        <!-- cabeza del perro arriba a la derecha.
              - layout_constrainedHeight + bottom a glImageMaxBottom: la altura tiene tope (45%).
              - adjustViewBounds + scaleType fitEnd: conserva la proporcion y se pega arriba a la derecha.
              - importantForAccessibility="no": es decorativa, TalkBack no la anuncia. -->
@@ -57,7 +57,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0" />
 
-        <!-- KAN-24 (C3): titulo "DogApp" con fuente externa (res/font), blanco.
+        <!-- titulo "DogApp" con fuente externa (res/font), blanco.
              - lilita_one ya es de trazo grueso: NO se usa textStyle="bold" (seria negrita doble).
              - textSize en sp: respeta el tamano de letra que el usuario configuro en el sistema.
              - Apoyado en la base de la imagen (con 10dp de margen), centrado en la pantalla. -->
@@ -74,7 +74,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- KAN-25 (C4): animacion Lottie de huella. Es el elemento que se toca para abrir la biometria.
+        <!-- animacion Lottie de huella. Es el elemento que se toca para abrir la biometria.
              - width y height en 0dp + dimensionRatio 1:1: ConstraintLayout toma el cuadrado mas grande
                que cabe entre las guias y bajo el titulo; si falta espacio, se encoge sin tapar el titulo.
              - contentDescription con cd_fingerprint (string compartido del equipo). -->

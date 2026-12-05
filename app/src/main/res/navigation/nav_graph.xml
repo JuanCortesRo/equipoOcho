@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CONTRATO COMPARTIDO: grafo de navegación de las 5 pantallas de la app.
+  Grafo de navegación de las 5 pantallas de la app.
   Los IDs de las acciones y el argumento appointmentId son fijos: los usa todo el equipo con Safe Args.
   Guía de uso de cada acción: sección "Navegación (Safe Args)" del README.
 -->

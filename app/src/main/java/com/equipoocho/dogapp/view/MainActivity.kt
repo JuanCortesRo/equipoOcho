@@ -1,9 +1,9 @@
 package com.equipoocho.dogapp.view
 
-import com.equipoocho.dogapp.R
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.utils.applyStatusBarPadding
 
 /**
