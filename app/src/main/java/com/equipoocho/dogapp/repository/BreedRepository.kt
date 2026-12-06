@@ -4,6 +4,7 @@ import android.util.Log
 import com.equipoocho.dogapp.webservice.ApiService
 import com.google.gson.JsonParseException
 import java.io.IOException
+import javax.inject.Inject
 import retrofit2.HttpException
 
 /**
@@ -15,7 +16,7 @@ import retrofit2.HttpException
  * Hilos: las funciones suspend de Retrofit ya se ejecutan fuera del hilo principal, así que se pueden
  * llamar desde viewModelScope sin withContext(Dispatchers.IO).
  */
-class BreedRepository(private val api: ApiService) {
+class BreedRepository @Inject constructor(private val api: ApiService) {
 
     // La lista de razas no cambia durante la ejecución: se descarga una vez y se reutiliza.
     @Volatile
