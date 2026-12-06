@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.android.legacy.kapt) // requerido por DataBinding con Kotlin
     alias(libs.plugins.ksp)                 // procesador de Room
     alias(libs.plugins.navigation.safeargs)
+    alias(libs.plugins.google.services)     // lee app/google-services.json
 }
 
 android {
@@ -54,6 +55,12 @@ dependencies {
     // Navigation (Fragments)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+
+    // Firebase: Authentication y Firestore
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services) // await() sobre las Task de Firebase
 
     // Room (SQLite)
     implementation(libs.androidx.room.runtime)
