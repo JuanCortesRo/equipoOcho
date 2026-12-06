@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.android.legacy.kapt) // requerido por DataBinding con Kotlin
-    alias(libs.plugins.ksp)                 // procesador de Room
+    alias(libs.plugins.ksp)                 // procesador de Hilt
     alias(libs.plugins.navigation.safeargs)
     alias(libs.plugins.google.services)     // lee app/google-services.json
     alias(libs.plugins.hilt)
@@ -66,11 +66,6 @@ dependencies {
     // Inyección de dependencias
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
-
-    // Room (SQLite)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     // Retrofit (API REST dog.ceo)
     implementation(libs.retrofit)
