@@ -1,21 +1,25 @@
 package com.equipoocho.dogapp.model
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import com.google.firebase.firestore.DocumentId
 
 /**
- * Cita de una mascota, guardada en la tabla "appointments" de Room.
+ * Cita de una mascota, guardada como documento de la colección "appointments" de Firestore.
  *
- * [id] lo autogenera Room y es el turno que se muestra como "#n".
+ * [id] es el ID del documento: Firestore lo asigna al guardar y [DocumentId] lo llena al leer, así
+ * que no se escribe como campo. [turn] es el turno que se muestra como "#n"; sale de un contador en
+ * Firestore (ver [com.equipoocho.dogapp.utils.Constants.DOCUMENT_APPOINTMENTS_COUNTER]).
  * [imageUrl] es la URL de dog.ceo para la raza, obtenida al crear o editar la cita.
+ *
+ * Todos los campos tienen valor por defecto: Firestore necesita un constructor sin argumentos para
+ * convertir los documentos con toObject().
  */
-@Entity(tableName = "appointments")
 data class Appointment(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val petName: String,   // máximo 15 caracteres
-    val breed: String,
-    val ownerName: String, // máximo 30 caracteres
-    val phone: String,     // solo números, máximo 10
-    val symptom: String,
+    @DocumentId val id: String = "",
+    val turn: Int = 0,
+    val petName: String = "",   // máximo 15 caracteres
+    val breed: String = "",
+    val ownerName: String = "", // máximo 30 caracteres
+    val phone: String = "",     // solo números, máximo 10
+    val symptom: String = "",
     val imageUrl: String? = null
 )

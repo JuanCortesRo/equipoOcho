@@ -1,36 +1,55 @@
 package com.equipoocho.dogapp.repository
 
-import com.equipoocho.dogapp.data.AppointmentDao
 import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.utils.Constants.COLLECTION_APPOINTMENTS
+import com.google.firebase.firestore.FirebaseFirestore
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
- * Única puerta de entrada de los ViewModels a las citas guardadas en Room.
+ * Única puerta de entrada de los ViewModels a las citas guardadas en Firestore.
  *
- * Hilos: no hace falta withContext(Dispatchers.IO). Room ejecuta las funciones suspend y los Flow
- * del DAO en sus propios hilos de fondo, así que se pueden llamar desde viewModelScope sin bloquear la UI.
+ * Todas las citas viven en la colección [COLLECTION_APPOINTMENTS] y las ve cualquier usuario que haya
+ * iniciado sesión. Las funciones suspend esperan la Task de Firebase con await()
+ * (kotlinx-coroutines-play-services), así que se llaman desde viewModelScope sin bloquear la UI.
  */
-class AppointmentRepository(private val dao: AppointmentDao) {
+class AppointmentRepository @Inject constructor(
+    private val firestore: FirebaseFirestore
+) {
+
+    private val appointmentsCollection get() = firestore.collection(COLLECTION_APPOINTMENTS)
 
     /**
-     * Todas las citas, ordenadas por turno (id). Es un Flow: vuelve a emitir cada vez que la tabla
+     * Todas las citas, ordenadas por turno. Es un Flow: vuelve a emitir cada vez que la colección
      * cambia, así quien lo observa recibe la lista actualizada al crear, editar o eliminar.
      * En el ViewModel: repository.getAppointments().asLiveData()
      */
-    fun getAppointments(): Flow<List<Appointment>> = dao.getAll()
+    fun getAppointments(): Flow<List<Appointment>> {
+        // TODO: escuchar la colección ordenada por FIELD_TURN con addSnapshotListener dentro de callbackFlow.
+        return flowOf(emptyList())
+    }
 
-    /** Una cita por su id (turno), o null si no existe. */
-    suspend fun getAppointment(id: Int): Appointment? = dao.getById(id)
+    /** Una cita por el ID de su documento, o null si no existe. */
+    suspend fun getAppointment(id: String): Appointment? {
+        TODO("Leer el documento con get().await() y convertirlo con toObject(Appointment::class.java)")
+    }
 
     /**
-     * Guarda una cita nueva. Deja id = 0 para que Room lo autogenere.
-     * @return el id generado, que es el turno de la cita.
+     * Guarda una cita nueva con el siguiente turno. El [Appointment.id] y el [Appointment.turn] que
+     * traiga se ignoran: el ID lo genera Firestore y el turno sale del contador.
      */
-    suspend fun saveAppointment(appointment: Appointment): Long = dao.insert(appointment)
+    suspend fun saveAppointment(appointment: Appointment) {
+        TODO("En una transacción: leer counters/appointments, sumar 1 a lastTurn y crear la cita con ese turno")
+    }
 
-    /** Actualiza una cita existente; debe traer su id original. */
-    suspend fun updateAppointment(appointment: Appointment) = dao.update(appointment)
+    /** Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]). */
+    suspend fun updateAppointment(appointment: Appointment) {
+        TODO("Sobrescribir el documento appointment.id con set(appointment).await()")
+    }
 
-    /** Elimina una cita; Room la identifica por su id. */
-    suspend fun deleteAppointment(appointment: Appointment) = dao.delete(appointment)
+    /** Elimina una cita (busca el documento por [Appointment.id]). */
+    suspend fun deleteAppointment(appointment: Appointment) {
+        TODO("Borrar el documento appointment.id con delete().await()")
+    }
 }
