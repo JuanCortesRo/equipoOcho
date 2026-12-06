@@ -1,15 +1,16 @@
 package com.equipoocho.dogapp.viewmodel
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
-import com.equipoocho.dogapp.DogApp
 import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.view.fragment.AppointmentDetailFragmentArgs
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 /**
@@ -18,12 +19,12 @@ import kotlinx.coroutines.launch
  * El appointmentId llega como argumento de navegación (Safe Args) y se lee del SavedStateHandle,
  * que conserva los argumentos del Fragment aunque la pantalla se recree.
  */
-class AppointmentDetailViewModel(
-    application: Application,
+@HiltViewModel
+class AppointmentDetailViewModel @Inject constructor(
+    private val appointmentRepository: AppointmentRepository,
     savedStateHandle: SavedStateHandle
-) : AndroidViewModel(application) {
+) : ViewModel() {
 
-    private val appointmentRepository = getApplication<DogApp>().appointmentRepository
     private val appointmentId = AppointmentDetailFragmentArgs.fromSavedStateHandle(savedStateHandle).appointmentId
 
     val appointment: LiveData<Appointment?> = liveData {
