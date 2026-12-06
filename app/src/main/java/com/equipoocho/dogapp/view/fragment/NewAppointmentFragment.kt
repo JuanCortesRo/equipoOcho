@@ -12,8 +12,10 @@ import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.databinding.FragmentNewAppointmentBinding
 import com.equipoocho.dogapp.viewmodel.NewAppointmentViewModel
 import com.google.android.material.snackbar.Snackbar
+import dagger.hilt.android.AndroidEntryPoint
 
 /** Formulario para crear una cita. */
+@AndroidEntryPoint
 class NewAppointmentFragment : Fragment() {
 
     private var _binding: FragmentNewAppointmentBinding? = null

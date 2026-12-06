@@ -10,8 +10,10 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentEditAppointmentBinding
 import com.equipoocho.dogapp.viewmodel.EditAppointmentViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** Formulario para editar una cita, precargado con sus datos. */
+@AndroidEntryPoint
 class EditAppointmentFragment : Fragment() {
 
     private var _binding: FragmentEditAppointmentBinding? = null

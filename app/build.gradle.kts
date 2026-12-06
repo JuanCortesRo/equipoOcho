@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.ksp)                 // procesador de Room
     alias(libs.plugins.navigation.safeargs)
     alias(libs.plugins.google.services)     // lee app/google-services.json
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -61,6 +62,10 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.kotlinx.coroutines.play.services) // await() sobre las Task de Firebase
+
+    // Inyección de dependencias
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     // Room (SQLite)
     implementation(libs.androidx.room.runtime)

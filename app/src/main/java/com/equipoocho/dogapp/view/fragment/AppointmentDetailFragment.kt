@@ -10,8 +10,10 @@ import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.equipoocho.dogapp.databinding.FragmentAppointmentDetailBinding
 import com.equipoocho.dogapp.viewmodel.AppointmentDetailViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /** Detalle de una cita: datos completos, eliminar y navegar a Editar. */
+@AndroidEntryPoint
 class AppointmentDetailFragment : Fragment() {
 
     private val args: AppointmentDetailFragmentArgs by navArgs()

@@ -8,12 +8,14 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentLoginBinding
 import com.equipoocho.dogapp.utils.BiometricHelper
+import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * Login con huella. Muestra la imagen del perro, el título y la animación de huella; al tocar la
  * huella se abre el BiometricPrompt (ver [BiometricHelper]) y, si la autenticación es correcta,
  * navega al Home con action_login_to_home (que saca el Login del historial).
  */
+@AndroidEntryPoint
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null

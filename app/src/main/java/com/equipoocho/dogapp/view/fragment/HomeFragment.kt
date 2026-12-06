@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentHomeBinding
 import com.equipoocho.dogapp.view.adapter.AppointmentAdapter
 import com.equipoocho.dogapp.viewmodel.HomeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * Home: lista de citas.
@@ -18,6 +19,7 @@ import com.equipoocho.dogapp.viewmodel.HomeViewModel
  * del historial (popUpTo inclusive en nav_graph.xml), así que el Home es la primera pantalla y atrás
  * cierra la app en vez de volver al Login.
  */
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
