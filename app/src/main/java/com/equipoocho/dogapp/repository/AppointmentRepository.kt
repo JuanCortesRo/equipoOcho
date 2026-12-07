@@ -1,0 +1,55 @@
+package com.equipoocho.dogapp.repository
+
+import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.utils.Constants.COLLECTION_APPOINTMENTS
+import com.google.firebase.firestore.FirebaseFirestore
+import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+
+/**
+ * Única puerta de entrada de los ViewModels a las citas guardadas en Firestore.
+ *
+ * Todas las citas viven en la colección [COLLECTION_APPOINTMENTS] y las ve cualquier usuario que haya
+ * iniciado sesión. Las funciones suspend esperan la Task de Firebase con await()
+ * (kotlinx-coroutines-play-services), así que se llaman desde viewModelScope sin bloquear la UI.
+ */
+class AppointmentRepository @Inject constructor(
+    private val firestore: FirebaseFirestore
+) {
+
+    private val appointmentsCollection get() = firestore.collection(COLLECTION_APPOINTMENTS)
+
+    /**
+     * Todas las citas, ordenadas por turno. Es un Flow: vuelve a emitir cada vez que la colección
+     * cambia, así quien lo observa recibe la lista actualizada al crear, editar o eliminar.
+     * En el ViewModel: repository.getAppointments().asLiveData()
+     */
+    fun getAppointments(): Flow<List<Appointment>> {
+        // TODO: escuchar la colección ordenada por FIELD_TURN con addSnapshotListener dentro de callbackFlow.
+        return flowOf(emptyList())
+    }
+
+    /** Una cita por el ID de su documento, o null si no existe. */
+    suspend fun getAppointment(id: String): Appointment? {
+        TODO("Leer el documento con get().await() y convertirlo con toObject(Appointment::class.java)")
+    }
+
+    /**
+     * Guarda una cita nueva con el siguiente turno. El [Appointment.id] y el [Appointment.turn] que
+     * traiga se ignoran: el ID lo genera Firestore y el turno sale del contador.
+     */
+    suspend fun saveAppointment(appointment: Appointment) {
+        TODO("En una transacción: leer counters/appointments, sumar 1 a lastTurn y crear la cita con ese turno")
+    }
+
+    /** Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]). */
+    suspend fun updateAppointment(appointment: Appointment) {
+        TODO("Sobrescribir el documento appointment.id con set(appointment).await()")
+    }
+
+    /** Elimina una cita (busca el documento por [Appointment.id]). */
+    suspend fun deleteAppointment(appointment: Appointment) {
+        TODO("Borrar el documento appointment.id con delete().await()")
+    }
+}

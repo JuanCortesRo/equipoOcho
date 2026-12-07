@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="viewModel" type="com.equipoocho.dogapp.ui.home.HomeViewModel" />
+        <variable name="viewModel" type="com.equipoocho.dogapp.viewmodel.HomeViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

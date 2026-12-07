@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="viewModel" type="com.equipoocho.dogapp.ui.detail.AppointmentDetailViewModel" />
+        <variable name="viewModel" type="com.equipoocho.dogapp.viewmodel.AppointmentDetailViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -49,7 +49,7 @@
                     android:id="@+id/tvTurn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@{@string/appointment_turn(viewModel.appointment.id)}"
+                    android:text="@{@string/appointment_turn(viewModel.appointment.turn)}"
                     android:textColor="@color/pink"
                     android:textSize="14sp"
                     android:textStyle="bold"
