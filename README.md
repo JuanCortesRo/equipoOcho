@@ -56,12 +56,12 @@ app/src/main/java/com/equipoocho/dogapp/
 ├─ di/                # AppModule: FirebaseAuth, FirebaseFirestore y ApiService para Hilt
 ├─ model/             # Appointment (documento de Firestore), BreedListModelResponse, BreedImageModelResponse
 ├─ repository/        # AppointmentRepository (Firestore), AuthRepository (Firebase Auth), BreedRepository (API dog.ceo)
-├─ utils/             # Constants, BindingAdapters, WindowInsetsAdapters, PrimaryButton, BiometricHelper
+├─ utils/             # Constants, BindingAdapters, WindowInsetsAdapters, PrimaryButton, BiometricHelper, LoadingView
 ├─ view/              # MainActivity (aloja el NavHostFragment)
 │  ├─ adapter/        # AppointmentAdapter
 │  ├─ fragment/       # Splash, Login, Home, NewAppointment, AppointmentDetail, EditAppointment
 │  └─ viewholder/     # AppointmentViewHolder
-├─ viewmodel/         # HomeViewModel, NewAppointmentViewModel, AppointmentDetailViewModel, EditAppointmentViewModel
+├─ viewmodel/         # LoginViewModel, HomeViewModel, NewAppointmentViewModel, AppointmentDetailViewModel, EditAppointmentViewModel
 └─ webservice/        # ApiService, ApiUtils, RetrofitClient
 ```
 
@@ -84,6 +84,7 @@ Cada pantalla tiene su propio ViewModel (`@HiltViewModel`), que el Fragment (`@A
 - `utils/PrimaryButton.kt` + `res/values/styles.xml`: botón principal y estilo de los campos de texto.
 - `utils/BindingAdapters.kt`: `app:imageUrl` (carga con Glide, `app:circleCrop` opcional).
 - `utils/WindowInsetsAdapters.kt`: `app:navigationBarMargin` para que los botones flotantes no queden sobre la barra de navegación.
+- `utils/LoadingView.kt` + `res/layout/view_loading.xml`: indicador de carga reutilizable (capa semitransparente + `CircularProgressIndicator`). Cada ViewModel expone `isLoading: LiveData<Boolean>` y cada pantalla lo enlaza con `app:isLoading="@{viewModel.isLoading}"`. Se usa en Login, Home, Nueva Cita (guardar), Editar (precargar y guardar) y Detalle (cargar y eliminar).
 
 ### Endpoints de dog.ceo
 | Uso | Endpoint |

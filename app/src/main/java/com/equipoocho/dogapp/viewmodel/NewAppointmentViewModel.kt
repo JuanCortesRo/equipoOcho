@@ -44,6 +44,8 @@ class NewAppointmentViewModel @Inject constructor(
     val navigateToHomeEvent: LiveData<Boolean> = _navigateToHomeEvent
     private val _breeds = MutableLiveData<List<String>>(emptyList())
     val breeds: LiveData<List<String>> = _breeds
+    private val _isLoading = MutableLiveData(false)
+    val isLoading: LiveData<Boolean> = _isLoading
 
     init {
         loadBreeds()
@@ -67,21 +69,28 @@ class NewAppointmentViewModel @Inject constructor(
         val cleanPhone = phone.value.orEmpty().trim()
         val cleanSymptom = selectedSymptom.trim()
 
+        _isLoading.value = true
         viewModelScope.launch {
-            val resolvedImageUrl = breedRepository.getRandomImageUrl(cleanBreed)
+            try {
+                // dog.ceo primero (imagen de la raza) y después Firestore (guardar la cita).
+                val resolvedImageUrl = breedRepository.getRandomImageUrl(cleanBreed)
 
-            val entity = Appointment(
-                petName = cleanPetName,
-                breed = cleanBreed,
-                ownerName = cleanOwnerName,
-                phone = cleanPhone,
-                symptom = cleanSymptom,
-                imageUrl = resolvedImageUrl
-            )
+                val entity = Appointment(
+                    petName = cleanPetName,
+                    breed = cleanBreed,
+                    ownerName = cleanOwnerName,
+                    phone = cleanPhone,
+                    symptom = cleanSymptom,
+                    imageUrl = resolvedImageUrl
+                )
 
-            appointmentRepository.saveAppointment(entity)
+                appointmentRepository.saveAppointment(entity)
 
-            _navigateToHomeEvent.value = true
+                _navigateToHomeEvent.value = true
+            } finally {
+                // Se oculta pase lo que pase, también si falla la red o Firestore.
+                _isLoading.value = false
+            }
         }
     }
     fun consumeSelectSymptomEvent() {

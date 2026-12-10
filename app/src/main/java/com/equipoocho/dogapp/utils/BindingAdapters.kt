@@ -7,6 +7,17 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.equipoocho.dogapp.R
 
 /**
+ * Muestra u oculta el indicador de carga reutilizable según el LiveData<Boolean> del ViewModel.
+ *
+ * Uso en XML con DataBinding:
+ *   app:isLoading="@{viewModel.isLoading}"
+ */
+@BindingAdapter("isLoading")
+fun LoadingView.bindIsLoading(isLoading: Boolean?) {
+    setLoading(isLoading == true)
+}
+
+/**
  * Carga una imagen desde una URL con Glide.
  *
  * Uso en XML con DataBinding:

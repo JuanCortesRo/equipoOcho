@@ -9,4 +9,5 @@
     <color name="hint_gray">#FF8A8A8A</color>
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
+    <color name="loading_scrim">#99000000</color>  <!-- fondo del indicador de carga -->
 </resources>
