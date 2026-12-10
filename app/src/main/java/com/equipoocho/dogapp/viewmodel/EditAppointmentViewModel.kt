@@ -50,20 +50,31 @@ class EditAppointmentViewModel @Inject constructor(
     private val _navigateToHomeEvent = MutableLiveData(false)
     val navigateToHomeEvent: LiveData<Boolean> = _navigateToHomeEvent
 
+    private val _isLoading = MutableLiveData(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
     private var originalAppointment: Appointment? = null
 
     init {
+        loadAppointmentAndBreeds()
+    }
+
+    /** Carga la cita (Firestore) y las razas (dog.ceo) mostrando el indicador. */
+    private fun loadAppointmentAndBreeds() {
+        _isLoading.value = true
         viewModelScope.launch {
-            originalAppointment = appointmentRepository.getAppointment(appointmentId)
-            originalAppointment?.let { appointment ->
-                petName.value = appointment.petName
-                breed.value = appointment.breed
-                ownerName.value = appointment.ownerName
-                phone.value = appointment.phone
+            try {
+                originalAppointment = appointmentRepository.getAppointment(appointmentId)
+                originalAppointment?.let { appointment ->
+                    petName.value = appointment.petName
+                    breed.value = appointment.breed
+                    ownerName.value = appointment.ownerName
+                    phone.value = appointment.phone
+                }
+                _breeds.value = breedRepository.getBreeds()
+            } finally {
+                _isLoading.value = false
             }
-        }
-        viewModelScope.launch {
-            _breeds.value = breedRepository.getBreeds()
         }
     }
 
@@ -82,23 +93,28 @@ class EditAppointmentViewModel @Inject constructor(
         val cleanOwnerName = ownerName.value.orEmpty().trim()
         val cleanPhone = phone.value.orEmpty().trim()
 
+        _isLoading.value = true
         viewModelScope.launch {
-            val imageUrl = if (cleanBreed.equals(original.breed.trim(), ignoreCase = true)) {
-                original.imageUrl
-            } else {
-                breedRepository.getRandomImageUrl(cleanBreed)
-            }
+            try {
+                val imageUrl = if (cleanBreed.equals(original.breed.trim(), ignoreCase = true)) {
+                    original.imageUrl
+                } else {
+                    breedRepository.getRandomImageUrl(cleanBreed)
+                }
 
-            appointmentRepository.updateAppointment(
-                original.copy(
-                    petName = cleanPetName,
-                    breed = cleanBreed,
-                    ownerName = cleanOwnerName,
-                    phone = cleanPhone,
-                    imageUrl = imageUrl
+                appointmentRepository.updateAppointment(
+                    original.copy(
+                        petName = cleanPetName,
+                        breed = cleanBreed,
+                        ownerName = cleanOwnerName,
+                        phone = cleanPhone,
+                        imageUrl = imageUrl
+                    )
                 )
-            )
-            _navigateToHomeEvent.value = true
+                _navigateToHomeEvent.value = true
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 

@@ -27,17 +27,30 @@ class AppointmentDetailViewModel @Inject constructor(
 
     private val appointmentId = AppointmentDetailFragmentArgs.fromSavedStateHandle(savedStateHandle).appointmentId
 
+    private val _isLoading = MutableLiveData(false)
+    val isLoading: LiveData<Boolean> = _isLoading
+
     val appointment: LiveData<Appointment?> = liveData {
-        emit(appointmentRepository.getAppointment(appointmentId))
+        _isLoading.value = true
+        try {
+            emit(appointmentRepository.getAppointment(appointmentId))
+        } finally {
+            _isLoading.value = false
+        }
     }
 
     private val _navigateHomeEvent = MutableLiveData(false)
     val navigateHomeEvent: LiveData<Boolean> = _navigateHomeEvent
 
     fun deleteAppointment() {
+        _isLoading.value = true
         viewModelScope.launch {
-            appointment.value?.let { appointmentRepository.deleteAppointment(it) }
-            _navigateHomeEvent.value = true
+            try {
+                appointment.value?.let { appointmentRepository.deleteAppointment(it) }
+                _navigateHomeEvent.value = true
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
 

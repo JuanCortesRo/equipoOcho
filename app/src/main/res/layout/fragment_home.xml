@@ -99,5 +99,16 @@
             app:srcCompat="@drawable/ic_add"
             app:tint="@color/white" />
 
+        <!-- Indicador de carga reutilizable: visible mientras llegan las citas de Firestore. -->
+        <com.equipoocho.dogapp.utils.LoadingView
+            android:id="@+id/loadingView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:isLoading="@{viewModel.isLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

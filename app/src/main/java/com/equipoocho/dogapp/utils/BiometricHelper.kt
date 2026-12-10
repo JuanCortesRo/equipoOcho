@@ -18,7 +18,8 @@ import com.equipoocho.dogapp.R
  */
 class BiometricHelper(
     private val fragment: Fragment,
-    private val onSuccess: () -> Unit
+    private val onSuccess: () -> Unit,
+    private val onError: () -> Unit = {}
 ) {
 
     // El resultado del prompt debe entregarse en el hilo principal (UI).
@@ -33,7 +34,11 @@ class BiometricHelper(
         }
 
         // Huella no válida / cancelar / error: el propio sistema muestra el mensaje o cierra el
-        // diálogo (requisito de la HU). No hay que hacer nada extra.
+        // diálogo (requisito de la HU). Solo se avisa para que la pantalla oculte su indicador.
+        override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+            super.onAuthenticationError(errorCode, errString)
+            onError()
+        }
     }
 
     private val prompt = BiometricPrompt(fragment, executor, callback)

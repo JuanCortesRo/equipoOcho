@@ -6,6 +6,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.tasks.await
 
 /**
  * Única puerta de entrada de los ViewModels a las citas guardadas en Firestore.
@@ -31,9 +32,8 @@ class AppointmentRepository @Inject constructor(
     }
 
     /** Una cita por el ID de su documento, o null si no existe. */
-    suspend fun getAppointment(id: String): Appointment? {
-        TODO("Leer el documento con get().await() y convertirlo con toObject(Appointment::class.java)")
-    }
+    suspend fun getAppointment(id: String): Appointment? =
+        appointmentsCollection.document(id).get().await().toObject(Appointment::class.java)
 
     /**
      * Guarda una cita nueva con el siguiente turno. El [Appointment.id] y el [Appointment.turn] que
@@ -43,13 +43,17 @@ class AppointmentRepository @Inject constructor(
         TODO("En una transacción: leer counters/appointments, sumar 1 a lastTurn y crear la cita con ese turno")
     }
 
-    /** Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]). */
+    /**
+     * Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]).
+     * El [Appointment.turn] se conserva porque el ViewModel arma la cita con original.copy(...)
+     * a partir de la cita ya guardada.
+     */
     suspend fun updateAppointment(appointment: Appointment) {
-        TODO("Sobrescribir el documento appointment.id con set(appointment).await()")
+        appointmentsCollection.document(appointment.id).set(appointment).await()
     }
 
     /** Elimina una cita (busca el documento por [Appointment.id]). */
     suspend fun deleteAppointment(appointment: Appointment) {
-        TODO("Borrar el documento appointment.id con delete().await()")
+        appointmentsCollection.document(appointment.id).delete().await()
     }
 }
