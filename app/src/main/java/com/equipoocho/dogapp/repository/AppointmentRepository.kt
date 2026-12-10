@@ -43,9 +43,13 @@ class AppointmentRepository @Inject constructor(
         TODO("En una transacción: leer counters/appointments, sumar 1 a lastTurn y crear la cita con ese turno")
     }
 
-    /** Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]). */
+    /**
+     * Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]).
+     * El [Appointment.turn] se conserva porque el ViewModel arma la cita con original.copy(...)
+     * a partir de la cita ya guardada.
+     */
     suspend fun updateAppointment(appointment: Appointment) {
-        TODO("Sobrescribir el documento appointment.id con set(appointment).await()")
+        appointmentsCollection.document(appointment.id).set(appointment).await()
     }
 
     /** Elimina una cita (busca el documento por [Appointment.id]). */
